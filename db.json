@@ -1,0 +1,410 @@
+{
+  "users": [
+    {
+      "id": "u-1",
+      "name": "Sarah Jenkins",
+      "email": "geshin234@gmail.com",
+      "role": "admin",
+      "createdAt": "2026-05-08T08:25:16.316Z"
+    },
+    {
+      "id": "u-mjtn5bt",
+      "name": "Sarah Jenkins",
+      "email": "1234geshin@gmail.com",
+      "role": "user",
+      "createdAt": "2026-06-07T08:26:06.562Z"
+    }
+  ],
+  "passwords": {
+    "password_hash_u-1": "h_1403730359",
+    "u-mjtn5bt": "h_1403730359"
+  },
+  "chatbots": [
+    {
+      "id": "bot-1",
+      "name": "Customer Support Bot",
+      "description": "Routes incoming support requests, processes FAQ inquiries, and provides automated refunds.",
+      "isActive": true,
+      "createdAt": "2026-05-23T08:25:16.318Z",
+      "updatedAt": "2026-06-07T06:25:16.318Z"
+    },
+    {
+      "id": "bot-2",
+      "name": "Sales & Lead Assistant",
+      "description": "Engages high-intent prospects, captures business emails, and schedules product demos.",
+      "isActive": true,
+      "createdAt": "2026-05-28T08:25:16.318Z",
+      "updatedAt": "2026-06-06T08:25:16.318Z"
+    },
+    {
+      "id": "bot-3",
+      "name": "Apex Operations Helper",
+      "description": "Monitors developer system pings and logs incident response tickets.",
+      "isActive": false,
+      "createdAt": "2026-06-02T08:25:16.318Z",
+      "updatedAt": "2026-06-07T08:13:16.318Z"
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule-1",
+      "chatbotId": "bot-1",
+      "keywords": [
+        "hello",
+        "hi",
+        "hey",
+        "greetings"
+      ],
+      "response": "Hi there! Welcome to LogicFlow Support. How can I guide you today? 😊",
+      "category": "Greeting",
+      "matchType": "contains"
+    },
+    {
+      "id": "rule-2",
+      "chatbotId": "bot-1",
+      "keywords": [
+        "bye",
+        "goodbye",
+        "exit",
+        "quit"
+      ],
+      "response": "Thank you for chatting with us today. Have a beautiful day ahead!",
+      "category": "Goodbye",
+      "matchType": "exact"
+    },
+    {
+      "id": "rule-3",
+      "chatbotId": "bot-1",
+      "keywords": [
+        "help",
+        "options",
+        "menu"
+      ],
+      "response": "Sure! I can help you with: \n1️⃣ **Password Reset**\n2️⃣ **Order Status**\n3️⃣ **Pricing Details**\n4️⃣ **Refund Requests**\n\nOr say: \"Talk to human\" to summon an administrator.",
+      "category": "Support",
+      "matchType": "contains"
+    },
+    {
+      "id": "rule-4",
+      "chatbotId": "bot-1",
+      "keywords": [
+        "thanks",
+        "thank you",
+        "appreciate"
+      ],
+      "response": "You are very welcome! Let me know if there's anything else I can optimize for you.",
+      "category": "FAQ",
+      "matchType": "contains"
+    }
+  ],
+  "knowledgeBase": [
+    {
+      "id": "faq-1",
+      "chatbotId": "bot-1",
+      "question": "How do I reset my password?",
+      "keywords": [
+        "reset password",
+        "forgot password",
+        "change password"
+      ],
+      "response": "To reset your password, visit your Account Profile Settings, click on \"Security\", and trigger the \"Reset Password\" email link. We will send you an OTP immediately.",
+      "category": "Technical Docs",
+      "tags": [
+        "pricing",
+        "onboarding"
+      ],
+      "createdAt": "2026-05-30T08:25:16.318Z"
+    },
+    {
+      "id": "faq-2",
+      "chatbotId": "bot-1",
+      "question": "What is your refund policy?",
+      "keywords": [
+        "refund policy",
+        "money back",
+        "refund"
+      ],
+      "response": "We offer a 100% money-back guarantee within the first 14 days of subscription. No questions asked. Simply fill out our return application form.",
+      "category": "Customer Support",
+      "tags": [
+        "refund"
+      ],
+      "createdAt": "2026-05-31T08:25:16.318Z"
+    },
+    {
+      "id": "faq-3",
+      "chatbotId": "bot-1",
+      "question": "How much does the API scale cost?",
+      "keywords": [
+        "how much",
+        "pricing",
+        "cost",
+        "subscription"
+      ],
+      "response": "Our Growth Tier is $29/mo for up to 5,000 conversations. Custom Enterprise pricing scales based on exact workflow payload nodes needed. Say \"contact sales\" for details.",
+      "category": "Sales Inquiries",
+      "tags": [
+        "pricing",
+        "api"
+      ],
+      "createdAt": "2026-06-02T08:25:16.318Z"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf-1",
+      "chatbotId": "bot-1",
+      "name": "Customer Triage Workflow",
+      "isActive": true,
+      "updatedAt": "2026-06-07T06:25:16.318Z",
+      "nodes": [
+        {
+          "id": "node-start",
+          "type": "start",
+          "x": 100,
+          "y": 100,
+          "name": "Incoming Trigger",
+          "parameters": {}
+        },
+        {
+          "id": "node-keyword",
+          "type": "keyword",
+          "x": 440,
+          "y": 100,
+          "name": "Check for 'help'",
+          "parameters": {
+            "keywords": [
+              "help",
+              "support",
+              "assist"
+            ],
+            "matchLogic": "any",
+            "caseSensitive": false
+          }
+        },
+        {
+          "id": "node-msg-true",
+          "type": "message",
+          "x": 780,
+          "y": 140,
+          "name": "Support Direct Option",
+          "parameters": {
+            "message": "Hi there! How can I assist you today with LogicFlow AI?"
+          }
+        }
+      ],
+      "connections": [
+        {
+          "id": "conn-1",
+          "fromNodeId": "node-start",
+          "toNodeId": "node-keyword",
+          "fromPort": "output",
+          "toPort": "input"
+        },
+        {
+          "id": "conn-2",
+          "fromNodeId": "node-keyword",
+          "toNodeId": "node-msg-true",
+          "fromPort": "true",
+          "toPort": "input"
+        }
+      ]
+    },
+    {
+      "id": "wf-2",
+      "chatbotId": "bot-2",
+      "name": "Abandoned Cart Rescue",
+      "isActive": true,
+      "updatedAt": "2026-06-06T08:25:16.318Z",
+      "nodes": [
+        {
+          "id": "wf2-start",
+          "type": "start",
+          "x": 80,
+          "y": 150,
+          "name": "Abandoned Event",
+          "parameters": {}
+        },
+        {
+          "id": "wf2-msg",
+          "type": "message",
+          "x": 360,
+          "y": 150,
+          "name": "Offer Discount Code",
+          "parameters": {
+            "message": "We noticed you left something behind! Here is a 15% discount code: RESCUE15"
+          }
+        },
+        {
+          "id": "wf2-end",
+          "type": "end",
+          "x": 640,
+          "y": 150,
+          "name": "End rescue session",
+          "parameters": {}
+        }
+      ],
+      "connections": [
+        {
+          "id": "wf2-c1",
+          "fromNodeId": "wf2-start",
+          "toNodeId": "wf2-msg",
+          "fromPort": "output",
+          "toPort": "input"
+        },
+        {
+          "id": "wf2-c2",
+          "fromNodeId": "wf2-msg",
+          "toNodeId": "wf2-end",
+          "fromPort": "output",
+          "toPort": "input"
+        }
+      ]
+    }
+  ],
+  "conversations": [
+    {
+      "id": "c-1",
+      "sessionId": "session_xyz_1",
+      "chatbotId": "bot-1",
+      "userName": "User #8892",
+      "status": "resolved",
+      "createdAt": "2026-06-07T08:10:16.318Z",
+      "messages": [
+        {
+          "id": "m-1",
+          "sessionId": "session_xyz_1",
+          "sender": "user",
+          "text": "How do I reset my password?",
+          "timestamp": "2026-06-07T08:10:16.318Z"
+        },
+        {
+          "id": "m-2",
+          "sessionId": "session_xyz_1",
+          "sender": "bot",
+          "text": "To reset your password, visit your Account Profile Settings, click on \"Security\", and trigger the \"Reset Password\" email link.",
+          "timestamp": "2026-06-07T08:11:16.318Z",
+          "matchedIntent": "account_reset",
+          "sentiment": "neutral",
+          "resolvedBy": "faq"
+        }
+      ]
+    },
+    {
+      "id": "c-2",
+      "sessionId": "session_xyz_2",
+      "chatbotId": "bot-1",
+      "userName": "Anonymous Customer",
+      "status": "resolved",
+      "createdAt": "2026-06-07T08:00:16.318Z",
+      "messages": [
+        {
+          "id": "m-3",
+          "sessionId": "session_xyz_2",
+          "sender": "user",
+          "text": "I hate this service, cancel my subscription now!",
+          "timestamp": "2026-06-07T08:00:16.318Z"
+        },
+        {
+          "id": "m-4",
+          "sessionId": "session_xyz_2",
+          "sender": "bot",
+          "text": "I am so sorry to hear you are having a frustrating experience. Our refund policy allows 100% money back within 14 days. Let me transfer you to our billings manager.",
+          "timestamp": "2026-06-07T08:01:16.318Z",
+          "matchedIntent": "billing_cancel",
+          "sentiment": "dissatisfied",
+          "resolvedBy": "rule"
+        }
+      ]
+    },
+    {
+      "id": "c-3",
+      "sessionId": "session_xyz_3",
+      "chatbotId": "bot-1",
+      "userName": "David Miller",
+      "status": "active",
+      "createdAt": "2026-06-07T07:50:16.318Z",
+      "messages": [
+        {
+          "id": "m-5",
+          "sessionId": "session_xyz_3",
+          "sender": "user",
+          "text": "Thank you, that was very helpful!",
+          "timestamp": "2026-06-07T07:50:16.318Z"
+        },
+        {
+          "id": "m-6",
+          "sessionId": "session_xyz_3",
+          "sender": "bot",
+          "text": "You are very welcome! Let me know if there's anything else I can optimize for you.",
+          "timestamp": "2026-06-07T07:51:16.318Z",
+          "matchedIntent": "smalltalk_thanks",
+          "sentiment": "satisfied",
+          "resolvedBy": "rule"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "systemOperational": true,
+    "geminiModel": "gemini-3.5-flash",
+    "rateLimitPerMin": 60,
+    "webhookUrl": "https://api.logicflow.ai/v1/webhook",
+    "enableAuditLogs": true
+  },
+  "auditLogs": [
+    {
+      "id": "audit-1",
+      "userId": "u-1",
+      "userName": "Sarah Jenkins",
+      "action": "Node configuration updated",
+      "details": "Updated \"Check for help\" keyword parameters in Customer Support Bot workflow",
+      "timestamp": "2026-06-07T07:40:16.318Z"
+    },
+    {
+      "id": "audit-2",
+      "userId": "u-1",
+      "userName": "Sarah Jenkins",
+      "action": "Settings Changed",
+      "details": "Rate limits raised from 50 to 60 executions per min",
+      "timestamp": "2026-06-07T06:25:16.318Z"
+    }
+  ],
+  "dailyAnalytics": [
+    {
+      "date": "Mon",
+      "count": 1200,
+      "uniqueUsers": 400
+    },
+    {
+      "date": "Tue",
+      "count": 1900,
+      "uniqueUsers": 600
+    },
+    {
+      "date": "Wed",
+      "count": 1500,
+      "uniqueUsers": 450
+    },
+    {
+      "date": "Thu",
+      "count": 2200,
+      "uniqueUsers": 750
+    },
+    {
+      "date": "Fri",
+      "count": 1800,
+      "uniqueUsers": 550
+    },
+    {
+      "date": "Sat",
+      "count": 800,
+      "uniqueUsers": 300
+    },
+    {
+      "date": "Sun",
+      "count": 950,
+      "uniqueUsers": 320
+    }
+  ]
+}

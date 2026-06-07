@@ -1,0 +1,8 @@
+{
+  "name": "LogicFlow AI",
+  "description": "Rule-Based Chatbot Automation and Conversation Workflow Management platform focusing on interactive drag-and-drop workflow visualizers, AI fallbacks, and keyword response rules.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
